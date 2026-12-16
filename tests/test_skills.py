@@ -29,6 +29,14 @@ class SkillPackagingTests(unittest.TestCase):
                     if not link.startswith(('https://', 'http://')):
                         self.assertTrue((path.parent / link).exists(), link)
 
+    def test_design_and_deployment_share_the_edition_hosting_guide(self):
+        guide = ROOT / 'docs' / 'edition-hosting-and-cost.md'
+        self.assertTrue(guide.is_file())
+        for skill in ('odoo-design', 'odoo-deployment'):
+            with self.subTest(skill=skill):
+                content = (SKILLS / skill / 'SKILL.md').read_text(encoding='utf-8')
+                self.assertIn(f'](../../../docs/{guide.name})', content)
+
     def test_lab_requires_approval_before_docker_regardless_of_skill_discovery(self):
         path = SKILLS / 'odoo-install-lab' / 'SKILL.md'
         self.assertTrue(path.is_file())
