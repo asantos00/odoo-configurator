@@ -1,0 +1,152 @@
+{
+  "directory": [
+    {"title": "Odoo functional and developer documentation by major", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/"},
+    {"title": "Odoo core source at the target major", "authority": "odoo-source", "url": "https://github.com/odoo/odoo/tree/{major}.0/addons"},
+    {"title": "Odoo industry packages and implementation ideas", "authority": "industry-example", "url": "https://www.odoo.com/all-industries"},
+    {"title": "Odoo Apps Store", "authority": "marketplace", "url": "https://apps.odoo.com/apps/modules"},
+    {"title": "Odoo Community Association repositories", "authority": "community-source", "url": "https://github.com/OCA"}
+  ],
+  "routes": [
+    {
+      "id": "perishable-stock",
+      "match": ["food manufacturing", "meat processing", "chouriço", "charcuterie", "salsicharia", "fefo", "expiry", "expiration", "validade", "lot traceability", "lote", "quality hold", "failed inspection", "recall", "quarantine"],
+      "question": "Is the requirement reservation by removal date, a hard failed-lot block, or a full recall and genealogy process? These are distinct.",
+      "verify": "Use two opposite receipt/removal dates, then test failed-lot release with an ordinary operator and trace every shipment from the ingredient lot.",
+      "sources": [
+        {"title": "Expiration dates and lot tracking", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/expiration_dates.html"},
+        {"title": "Quality failure locations", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/quality/quality_management/failure_locations.html"},
+        {"title": "Vilaseca charcuterie implementation precedent", "authority": "industry-example", "url": "https://www.odoo.com/sv_SE/blog/customer-reviews-6/vilaseca-optimizes-meat-processing-traceability-and-inventory-management-with-odoo-2075"},
+        {"title": "Product expiry addon and tests", "authority": "odoo-source", "url": "https://github.com/odoo/odoo/tree/{major}.0/addons/product_expiry"}
+      ]
+    },
+    {
+      "id": "replenishment-and-warehouse",
+      "match": ["warehouse", "warehouses", "armazém", "multi warehouse", "cross dock", "consignment", "consignação", "reordering rules", "replenishment", "reaprovisionamento", "make to order", "mto", "dispatch", "picking", "short pick"],
+      "question": "Is the stock owned, consigned, in transit or held? Is demand-driven procurement correct, or should the warehouse keep buffers?",
+      "verify": "Test shortage with open incoming stock, partial delivery, order cancellation, inter-site routing and valuation ownership; verify only the intended procurement runs.",
+      "sources": [
+        {"title": "Warehouse configuration", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/warehouses.html"},
+        {"title": "Reordering rules and multiples", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html"},
+        {"title": "Replenish on order", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/mto.html"},
+        {"title": "Consignment stock ownership", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/owned_stock.html"},
+        {"title": "OCA warehouse extensions", "authority": "community-source", "url": "https://github.com/OCA/stock-logistics-warehouse"}
+      ]
+    },
+    {
+      "id": "manufacturing-costing",
+      "match": ["manufacturing", "mrp", "fabrico", "bom", "recipe", "receita", "work order", "work center", "subcontracting", "subcontratação", "by products", "desmancha", "actual cost", "costing", "yield", "waste", "valuation", "avco"],
+      "question": "Which items are physically stocked independently, who owns components, and what cost and yield does finance need to reconcile?",
+      "verify": "Follow one scaled batch, waste/by-products, an actual time/cost variance, and a late vendor bill. Reject a model that loses genealogy during a split or misstates valuation.",
+      "sources": [
+        {"title": "Manufacturing order cost: planned versus actual", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html"},
+        {"title": "Subcontracting workflows", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/manufacturing/subcontracting.html"},
+        {"title": "Inventory operation valuation", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/inventory_valuation/operations_valuation.html"},
+        {"title": "Odoo manufacturing code and test path", "authority": "odoo-source", "url": "https://github.com/odoo/odoo/tree/{major}.0/addons/mrp"}
+      ]
+    },
+    {
+      "id": "wholesale-pricing-and-units",
+      "match": ["wholesale", "b2b", "pricelist", "pricelists", "tabela de preços", "pack size", "packaging", "embalagem", "units", "uom", "variable weight", "catch weight", "discount"],
+      "question": "What are the inventory, selling and purchase units? Are conversions fixed or measured at sale? Does a label price differ from the actual sales price?",
+      "verify": "Show the same SKU in two customers' price lists, a different pack, and an actual-weight sale or rejected ambiguous conversion; reconcile invoice price and stock.",
+      "sources": [
+        {"title": "Product configuration: units and packaging", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/product_management/configure.html"},
+        {"title": "Sales pricing and wholesale rules", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/sales/sales/products_prices/prices/pricing.html"},
+        {"title": "Fernand Obb food distribution precedent", "authority": "industry-example", "url": "https://www.odoo.com/customers/fernand-obb-delicatessen-19741412"}
+      ]
+    },
+    {
+      "id": "retail-and-hardware",
+      "match": ["pos", "pdv", "point of sale", "till", "scale", "balança", "weighted barcode", "barcode", "scanner", "iot", "printer", "shop hardware", "retail", "loyalty"],
+      "question": "Do you scan printed SKU plus weight or price labels, or read a live connected scale? Which exact tills and fallback process exist?",
+      "verify": "Decode actual labels on both tills, verify price/weight/rounding and hardware reconnect; check the same sale against warehouse and fiscal results.",
+      "sources": [
+        {"title": "Odoo POS hardware scale", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/sales/point_of_sale/hardware_network/scale.html"},
+        {"title": "Barcode nomenclature and weighted labels", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/barcode/operations/barcode_nomenclature.html"},
+        {"title": "Odoo bakery industry package", "authority": "industry-example", "url": "https://www.odoo.com/industries/bakery-features"}
+      ]
+    },
+    {
+      "id": "prestashop-and-store-sync",
+      "match": ["prestashop", "shopify", "woocommerce", "ecommerce", "e commerce", "online store", "loja online", "variant sync", "stock sync", "order replay", "store connector"],
+      "question": "What store major and integration contract apply, and who owns variant IDs, stock, price and order status per storefront?",
+      "verify": "Look up the version-specific platform contract and connector. Replay an order, change a variant, reconcile partial/refunded orders and ensure test stock cannot publish live.",
+      "sources": [
+        {"title": "PrestaShop developer documentation", "authority": "provider-docs", "url": "https://devdocs.prestashop-project.org/"},
+        {"title": "Example PrestaShop connector vendor material", "authority": "marketplace", "url": "https://ecosystem.ventor.tech/product/odoo-prestashop-connector-pro/"},
+        {"title": "OCA e-commerce module family", "authority": "community-source", "url": "https://github.com/OCA/e-commerce"}
+      ]
+    },
+    {
+      "id": "carrier-and-labels",
+      "match": ["dpd", "carrier", "shipment", "zpl", "shipping label", "etiqueta de transporte", "shipping api", "tracking", "cancel label"],
+      "question": "Which country/service and carrier account? Is the label printed from Odoo, or is a live parcel actually registered at the carrier?",
+      "verify": "Get the correct country/provider's contract. Reprint a test label without a new shipment, check tracking and cancellation, and reconcile a timeout before replay.",
+      "sources": [
+        {"title": "Odoo third-party carrier documentation", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/third_party_shipper.html"},
+        {"title": "DPD Portugal support: confirm the applicable API and test account", "authority": "provider-docs", "url": "https://www.dpd.com/pt/pt/ajuda/"},
+        {"title": "OCA delivery module family", "authority": "community-source", "url": "https://github.com/OCA/delivery-carrier"}
+      ]
+    },
+    {
+      "id": "finance-fiscal-and-banking",
+      "match": ["toconline", "fiscal", "atcud", "saft", "saf t", "faturação", "invoice", "bank feed", "reconciliação", "payment provider", "credit note"],
+      "question": "Which certified system issues the legal document in this jurisdiction, and what lookup and idempotency guarantees does the exact provider contract make?",
+      "verify": "Reconcile one synthetic flow and defeat duplicates after an ambiguous acknowledgement. For banking/payment, prove company/currency mapping and reversal behavior. Confirm fiscal and cutover decisions with the accountant.",
+      "sources": [
+        {"title": "TOConline sales-document contract", "authority": "provider-docs", "url": "https://api-docs.toconline.pt/apis/vendas/documentos-de-venda"},
+        {"title": "Odoo fiscal localizations", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/finance/fiscal_localizations.html"},
+        {"title": "Odoo reconciliation workflows", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/finance/accounting/bank/reconciliation.html"}
+      ]
+    },
+    {
+      "id": "services-and-recurring-sales",
+      "match": ["services", "timesheet", "timesheets", "milestone", "project billing", "t&m", "rental", "subscription", "recurring invoice", "recurring billing"],
+      "question": "Does delivery mean recorded time, meeting a milestone, handing back an asset, or a recurring date? Approving delivery and posting invoices are separate effects.",
+      "verify": "Run one completed and one partially completed billable item. Exercise out-of-scope hours, missed return dates or failed recurring payments as applicable.",
+      "sources": [
+        {"title": "Timesheet workflows", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/services/timesheets.html"},
+        {"title": "Rental workflows", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/sales/rental.html"},
+        {"title": "Subscriptions", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/sales/subscriptions.html"}
+      ]
+    },
+    {
+      "id": "migration-and-release",
+      "match": ["migration", "migrar", "duplicate import", "external id", "upgrade", "openupgrade", "staging", "restore", "rollback", "cutover", "odoo sh"],
+      "question": "What code, settings, stock/balances, secrets and external effects must move separately? What happens to activity after the backup?",
+      "verify": "Rehearse stable-ID imports twice, compare source totals, test an isolated restore and check whether an upgrade, not just code promotion, changes data.",
+      "sources": [
+        {"title": "Export/import and external IDs", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/applications/general/base_import/import_faq.html"},
+        {"title": "Odoo.sh branches and environment lifecycle", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/administration/odoo_sh/getting_started/branches.html"},
+        {"title": "Odoo upgrade process", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/administration/upgrade.html"},
+        {"title": "OpenUpgrade migrations (check per module)", "authority": "community-source", "url": "https://github.com/OCA/OpenUpgrade"}
+      ]
+    },
+    {
+      "id": "addon-discovery-and-review",
+      "match": ["addon", "plugin", "module", "app store", "marketplace", "oca", "manifest", "technical name", "customer labels", "custom label", "studio"],
+      "question": "Can native Odoo or Studio meet the exception? If not, what exact technical name, major, edition, license and host distinguish viable addons?",
+      "verify": "Check manifest/dependencies, matching branch or licensed build, maintainership and tests. Prove install, permissions, upgrade and removal in disposable staging; a marketplace title cannot establish compatibility.",
+      "sources": [
+        {"title": "Odoo Apps Store buyer FAQ", "authority": "marketplace", "url": "https://apps.odoo.com/apps/faq"},
+        {"title": "Odoo module manifests", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/developer/reference/backend/module.html"},
+        {"title": "Odoo community addon organizations and repositories", "authority": "community-source", "url": "https://github.com/OCA"},
+        {"title": "Odoo industry package source (check license and edition)", "authority": "industry-example", "url": "https://github.com/odoo/industry/tree/{major}.0"}
+      ]
+    },
+    {
+      "id": "connector-development",
+      "match": ["connector", "conector", "integration", "integração", "json 2", "json-2", "erp api", "webhook", "queue job", "idempotency", "retry", "api transaction", "custom module"],
+      "question": "Should the integration be a maintained addon, a small Odoo extension, or an external service? Which writes must happen in one business operation?",
+      "verify": "Read both sides' contracts; test partial results, record rules, replay and unknown remote effects. Verify whether an Odoo branch and queue addon are supported; don't assume an external reference makes POST safe.",
+      "sources": [
+        {"title": "External JSON-2 API and transaction boundaries", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/developer/reference/external_api.html"},
+        {"title": "Odoo server framework tutorials", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/developer/tutorials/server_framework_101.html"},
+        {"title": "Odoo ORM and recordsets", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/developer/reference/backend/orm.html"},
+        {"title": "Odoo model, JavaScript and integration testing", "authority": "official-docs", "url": "https://www.odoo.com/documentation/{major}.0/developer/reference/backend/testing.html"},
+        {"title": "OCA connector framework", "authority": "community-source", "url": "https://github.com/OCA/connector"},
+        {"title": "OCA asynchronous queues", "authority": "community-source", "url": "https://github.com/OCA/queue"}
+      ]
+    }
+  ]
+}

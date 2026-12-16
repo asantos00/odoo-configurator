@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "target": {"environment": "sandbox", "edition": "community", "major": 19},
+  "company": {"name": "Synthetic factory training lab", "country": "PT"},
+  "warehouse": {"name": "Training warehouse", "incoming_hold": true, "finished_hold": true, "removal": "fefo"},
+  "partners": [
+    {"id": "supplier", "name": "Fictional material supplier", "role": "supplier"},
+    {"id": "retailer", "name": "Fictional retail buyer", "role": "customer"}
+  ],
+  "products": [
+    {"sku": "material_a", "name": "Sample material A", "role": "material", "unit": "kg", "price": 4.2, "expiry_days": 8, "removal_days": 1, "supplier": "supplier"},
+    {"sku": "material_b", "name": "Sample material B", "role": "material", "unit": "kg", "price": 9.5, "expiry_days": 90, "removal_days": 2, "supplier": "supplier"},
+    {"sku": "wrapper", "name": "Sample packaging", "role": "material", "unit": "unit", "price": 0.18, "expiry_days": 0, "removal_days": 0, "supplier": "supplier"},
+    {"sku": "pack", "name": "Sample 500g pack", "role": "finished", "unit": "unit", "price": 4.8, "expiry_days": 45, "removal_days": 1, "supplier": null}
+  ],
+  "recipes": [
+    {"id": "pack_v1", "output": "pack", "quantity": 100, "components": {"material_a": 52, "material_b": 2, "wrapper": 100},
+     "operations": [{"id": "prepare", "name": "Prepare sample inputs", "minutes": 15}, {"id": "pack", "name": "Pack training batch", "minutes": 10}]}
+  ],
+  "acceptance": {"recipe": "pack_v1", "customer": "retailer", "fefo_component": "material_a", "make": 100, "ship": 60}
+}

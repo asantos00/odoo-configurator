@@ -1,0 +1,27 @@
+# Finding and building Odoo extensions and connectors
+
+## Qualify an existing candidate before buying or building
+
+1. Describe the ordinary process and the failing path standard Odoo doesn't handle. Check [versioned docs and source](odoo-research.md) first: buying another module is not a substitute for deciding ownership, units or exception rules.
+2. Discover by exact technical name, publisher, provider, region and Odoo major. Read the [Apps Store buying terms](https://apps.odoo.com/apps/refund-policy), [OCA repositories](https://github.com/OCA) and the publisher's maintained materials. If a listing is inaccessible, use the vendor's official materials and mark any missing build or support evidence. A search snippet cannot prove compatibility.
+3. For an available, licensed build: inspect `__manifest__.py` (`version`, `depends`, `external_dependencies`, `license`, `data`), tests, latest release, upgrade/migration support and maintainer activity. Review record rules, models/fields changed, cron/jobs, outbound destinations and install/uninstall behavior. Follow the [manifest reference](https://www.odoo.com/documentation/20.0/developer/reference/backend/module.html) at the target major. OCA default branch, a 20.0 repository branch, or “migration PR open” is not proof a specific module exists or is released. Check its folder and merged code/tests on that branch.
+4. Check edition, SaaS vs Odoo.sh vs self-hosting, added dependencies, licensing terms and current vendor support. Odoo Online cannot install third-party code addons; an external integration is a separate design with plan and API requirements. Never request source outside the license, copy proprietary modules into this repo or try to install a paid/private module from a public mirror.
+5. Rehearse install/update/uninstall with synthetic records. Then test the actual provider/device in approved staging, including mismatches, replay and recovery. Confirm who patches upgrades, owns production incidents and supports data export if you leave. Record the evidence in [the integration contract](integration-contract.md).
+
+## When to build, and where to learn the implementation
+
+- **Odoo extension:** for a business action that must be atomic inside Odoo, or a supported UI/ORM extension such as a label snapshot on order confirmation. Start with [Server framework 101](https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101.html), match the docs to the target major, and inspect how the native module implements the action. Prefer a small addon extending `_inherit` and documented hooks over core patches or overwriting whole views. Use reviewed versioned migrations for schema changes. Test as a normal user in two company contexts before calling permissions correct.
+- **External adapter:** when the provider API or deployment lifecycle is better kept outside Odoo. Read both contracts and use a narrowly scoped technical account in staging. [JSON-2](https://www.odoo.com/documentation/20.0/developer/reference/external_api.html) documents independently committed calls and database-specific API methods; check the actual authorized instance's available methods and `/doc` support. A client cannot chain several JSON-2 writes into one Odoo transaction. Prefer one supported business action; if it is missing, evaluate one narrowly scoped server method on compatible hosting. Don't generalize hosted Custom API entitlements to every deployment.
+- **Incoming/outgoing events:** persist source, stable event ID, company, related Odoo record, state and sanitized error. Verify signed callbacks as the provider documents and protect company/record permissions. Acknowledge only what was durably recorded. Use a reviewed job queue if supported; [OCA connector](https://github.com/OCA/connector) and [OCA queue](https://github.com/OCA/queue) are research starting points, not required dependencies. Inspect the exact module branch/license and tests. Batch and limit retries; for non-idempotent external effects, a lost response means “reconcile”, not “try again”.
+
+## Minimum tests for a connector proposal
+
+| Test | A passing result means |
+| --- | --- |
+| Unit / translation | Independent fixtures verify IDs, amounts, currency/UoM, state mapping and rejects. |
+| Real Odoo install and upgrade | The addon loads on the declared major/edition, touches only expected records, preserves existing data and enforces ordinary-role and multi-company ACLs. Use [Odoo testing guidance](https://www.odoo.com/documentation/20.0/developer/reference/backend/testing.html) and an isolated DB. |
+| Mock provider lifecycle | Repeated and out-of-order events, partial failure, wrong account, rate limits, credential expiry and ambiguous acknowledgement produce the right local state and no duplicate effect in the harness. Provider behavior is not proved by the mock. |
+| Provider sandbox and equipment | The actual licensed version and supported account produce expected readbacks, reconciliation and printed/device output. No live fiscal documents, real payments, shipments or store updates during experimentation. |
+| Upgrade/ownership | An owner can stop jobs, recover unknown outcomes, upgrade dependencies and retain IDs/data. Someone demonstrably owns maintenance. |
+
+Use [provider playbooks](provider-integrations.md) for known provider checks and [cloud release](cloud-release.md) for promotion. If a new connector belongs in the installer, add a separate reviewed adapter and acceptance suite. The current lab deliberately has no live write path.

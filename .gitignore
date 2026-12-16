@@ -1,0 +1,9 @@
+.worktrees/
+__pycache__/
+*.py[cod]
+.venv/
+.artifacts/
+.workspace/
+.env
+.env.*
+.claude/settings.local.json

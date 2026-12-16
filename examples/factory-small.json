@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "target": {"environment": "sandbox", "edition": "community", "major": 20},
+  "company": {"name": "Oficina de teste — variante", "country": "PT"},
+  "warehouse": {"name": "Armazém de ensaio", "incoming_hold": true, "finished_hold": true, "removal": "fefo"},
+  "partners": [
+    {"id": "buyer", "name": "Loja de teste", "role": "customer"},
+    {"id": "vendor", "name": "Fornecedor de teste", "role": "supplier"}
+  ],
+  "products": [
+    {"sku": "case", "name": "Caixa de teste", "role": "finished", "unit": "unit", "price": 6.25, "expiry_days": 25, "removal_days": 2, "supplier": null},
+    {"sku": "film", "name": "Película de teste", "role": "material", "unit": "unit", "price": 0.13, "expiry_days": 0, "removal_days": 0, "supplier": "vendor"},
+    {"sku": "base_mix", "name": "Base de teste", "role": "material", "unit": "kg", "price": 3.2, "expiry_days": 12, "removal_days": 2, "supplier": "vendor"}
+  ],
+  "recipes": [
+    {"id": "case_v2", "output": "case", "quantity": 50, "components": {"film": 50, "base_mix": 12.5},
+     "operations": [{"id": "weigh", "name": "Pesar", "minutes": 9}, {"id": "label", "name": "Etiquetar", "minutes": 13},
+                    {"id": "close", "name": "Fechar caixa", "minutes": 5}]}
+  ],
+  "acceptance": {"recipe": "case_v2", "customer": "buyer", "fefo_component": "base_mix", "make": 30, "ship": 14}
+}

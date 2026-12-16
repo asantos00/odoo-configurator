@@ -1,0 +1,33 @@
+# Develop, stage and release Odoo
+
+This is an advisory workflow. The installer only writes to disposable Docker sandboxes. A push to a branch configured as production can deploy code: verify branch roles before proposing any push or merge. This skill never performs production work.
+
+## Pick the hosting lane
+
+| Lane | Development and rehearsal | Production handoff and limitations |
+| --- | --- | --- |
+| **Odoo Online** | Use an authorized duplicate or test database when available; verify the exact SaaS version and plan. Test standard UI configuration and permitted Studio changes. | Reapply reviewed settings and imports with verification. Online cannot install third-party code addons. Confirm API/Studio entitlements separately; do not assume Odoo.sh semantics, Git deployment, or a reversible major upgrade. |
+| **Odoo.sh** | Create a feature/development branch for addon code; synthetic fixtures first, then rehearse on an approved neutralized staging copy. Check module compatibility, Odoo major, PostgreSQL assumptions and exact Git head. | Promote tested code through the hosting branch roles with the release owner. **Settings changed in the staging database do not get transferred by merging Git.** Review versioned XML/module upgrades where appropriate or replay a settings checklist/import with reconciliation. A staging rebuild or upgrade may replace the copy and discard UI edits. |
+| **Self-hosted Enterprise or Community** | Reproduce target major/edition, OS/image, PostgreSQL, reverse proxy, workers, filestore and integrations in separate environments. Keep versioned build and migration commands; pin or record deployed images and dependencies. | Named operator owns TLS, network policy, access, patched Odoo/PostgreSQL, backups, logs, monitoring and recovery. Keep the DB/private admin surfaces off the public internet; choose worker sizing using measured imports, live workload and queue lag. Rehearse on the smallest topology that meets the agreed requirements. |
+
+## Keep a release ledger
+
+Tag each change as **code**, **database settings**, **master data**, **migration**, **secret binding**, or **external side effect**. Review and test each along its own path:
+
+| Asset | Development / staging | What the operator must promote |
+| --- | --- | --- |
+| Addon code / schema | Branch-backed review, exact-head CI, module update/upgrade test on a restored representative DB. | The approved revision plus intentional module update/migration steps. No silent optional dependency changes. |
+| Settings and Studio changes | Write expected old/new values and verify behavior, not just form state. Decide whether reviewed XML/module data or a reproducible UI replay is appropriate for the version/plan. | Explicit settings replay or tested changeset with readback. Do not blanket-update XML data, company-specific properties or user permissions without migration review. |
+| Products, partners, opening balances and stock | Safe exports, stable IDs, staged dry runs, row errors, expected counts/values and an agreed freeze/delta plan. | Approved import with company context and exact reconciliation. A Git merge does not import it. Never reissue historic fiscal documents. |
+| Credentials and integration state | Distinct test accounts, sandbox hostnames, redacted logs and egress controls. Verify any staging restore did not revive custom jobs, SMTP, callbacks or production secrets. | Activate reviewed production credentials and endpoints only under separate authority. Confirm tenant, least privilege and support owner first; never copy staging credentials into production or store either in Git. |
+
+## Development → staging → production
+
+1. **Development:** isolate the branch; write an acceptance example and a failing case. Run safe configuration previews/fast tests, exact-head CI, and Docker workflow probes with synthetic data. Review addon permissions and bulk performance against realistic volumes before assuming the work scales.
+2. **Staging:** restore only an approved copy; keep it private and verify neutralization before logins or scheduled jobs. Odoo.sh neutralizes standard services, not every custom connector or embedded live endpoint. Prove no live send/charge/issue/dispatch can escape, then enable only the intended test routes. Rehearse the full ledger including settings and data. Ask operators to test real workflows and quality/fiscal/device exceptions. Record exact head, environment, test results and exclusions.
+3. **Release decision:** name the go/no-go owner and someone reachable after switch. Agree downtime, maximum tolerated data loss, snapshot time, check thresholds and fallback. Prove restore using a recent DB **and matching filestore**, code and required dependencies. Record which settings/keys must be rebound. Take or verify the authorized cutover backup and mark a freeze point before promotion. Test whether post-freeze business can be replayed and reconciled; do not promise lossless rollback from a backup alone.
+4. **Production (operator runbook):** use an approved window, freeze or drain writes/jobs, promote the tested revision, run the exact reviewed data/settings steps, reconcile counts/values, then re-enable integrations in a planned order. Check login, stock and financial totals, job queues and representative sites. Do not use a real fiscal issue or charge as an unapproved smoke test.
+5. **If a gate fails:** stop queued outbound effects and decide between a safe forward fix, scoped revert or an approved restore. Code rollback does not roll database changes back. A restore can discard legitimate orders and cannot undo already-accepted fiscal documents/payments/shipments. Reconcile external effects and the post-backup delta with the responsible owners before acting.
+6. **After release:** watch error rate, queue lag, unmatched external statuses and site availability; record who responds, when to escalate, and when hypercare ends. Rehearse major upgrades separately with exact versions and updated connector licenses. Confirm the provider's recovery guarantees; don't infer Online major upgrade rollback from the self-hosted restore workflow.
+
+Use [the release record](release-record.md) to preserve proof and ownership. Authorities: [Odoo.sh branches and backups](https://www.odoo.com/documentation/20.0/administration/odoo_sh/getting_started/branches.html), [Odoo upgrade](https://www.odoo.com/documentation/20.0/administration/upgrade.html), and [Odoo on-premise deployment](https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html). Confirm the exact major, tier and rights on the instance before relying on a platform feature.

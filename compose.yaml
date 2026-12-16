@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      # Deliberately public lab credential; database has no published port.
+      POSTGRES_PASSWORD: local-lab-only
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, odoo, -d, postgres]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    networks: [lab]
+  runner:
+    image: ${LAB_ODOO_IMAGE:?use the installer CLI}
+    environment:
+      HOST: db
+      PORT: '5432'
+      USER: odoo
+      PASSWORD: local-lab-only
+    volumes:
+      - odoo-data:/var/lib/odoo
+    networks: [lab]
+networks:
+  lab:
+    internal: true
+volumes:
+  db-data:
+  odoo-data:
