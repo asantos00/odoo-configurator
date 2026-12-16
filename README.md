@@ -14,9 +14,11 @@ python3 -m odoo_installer plan examples/factory.json
 
 The preview does not use Docker or make network requests. When ready, [run the full verification in Docker](#reproduce-the-sample).
 
-## Use it with Pi or Claude Code
+## Use it with an agent
 
-Open the cloned repository in either agent. **Pi:** ask it to follow the Odoo workflows in [`AGENTS.md`](AGENTS.md); it reads the shared skill files directly. **Claude Code:** invoke the skills by their slash commands.
+The workflows use the [Agent Skills specification](https://agentskills.io/specification). Each skill lives at `.agents/skills/<name>/SKILL.md`, and [`AGENTS.md`](AGENTS.md) links to the right one for each task. Keep the skills in the checkout: they refer to its docs, examples and CLI.
+
+Open the checkout in an agent that discovers `.agents/skills/`. In Pi, for example, use `/skill:odoo-interview`. If your agent does not discover that directory, ask it to read the relevant `SKILL.md` through `AGENTS.md`. No specific AI client is required.
 
 1. Start with `odoo-interview`. Describe one purchase, production batch and sale with synthetic data. Explain what happens when a delivery, inspection or order goes wrong.
 2. Use `odoo-design` to draft a blueprint. Correct any wrong assumptions and ask the agent to save the JSON outside Git (for example `.workspace/factory.json`) and show the offline preview.
@@ -27,7 +29,7 @@ Use synthetic examples. Keep credentials, tax identifiers, customer exports and 
 
 ## Find the right documentation, source or addon
 
-`/odoo-research` checks the version, edition and hosting, uses public case studies to find relevant designs, and looks for official docs, matching source/tests, or a supported provider contract before recommending an option. It does not install plugins or claim a marketplace listing is compatible.
+The [odoo-research skill](.agents/skills/odoo-research/SKILL.md) checks the version, edition and hosting, uses public case studies to find relevant designs, and looks for official docs, matching source/tests, or a supported provider contract before recommending an option. It does not install plugins or claim a marketplace listing is compatible.
 
 ```sh
 python3 -m odoo_installer research 'subcontracting actual costing' --major 20 --hosting sh
@@ -70,7 +72,7 @@ Physical devices, tills, fiscal issuance, provider integration, accounting, migr
 - [Provider playbooks](docs/provider-integrations.md) and [integration contract template](docs/integration-contract.md) for TOConline, DPD, PrestaShop, bank feeds, payments, POS devices, mail and OCR.
 - [Cloud and release playbook](docs/cloud-release.md) and [release record template](docs/release-record.md) for Online, Odoo.sh and self-hosted environments.
 - Run `python3 -m unittest discover -s tests -v` to check the plan, rejected unsafe configurations and skill packaging. GitHub Actions also exercises disposable Docker scenarios. Evidence is based on the images actually tested, not a feature claim copied from the docs.
-- Optional with an authorized Claude Code login: `python3 evals/skill_smoke.py --out .artifacts/claude-first-responses`. This sends only synthetic first-response cases with repository instructions, disables tools, and records the model receipt. To generate a synthetic blueprint and check it against the brief and a real Odoo 20 run, use `python3 -m evals.blueprint_smoke --out .artifacts/claude-blueprint` with the local v20 image installed. These may incur provider usage. They do not prove an owner's usability or live deployment readiness.
+- Optional model checks (not needed to load or use the skills) with an authorized Claude Code login: `python3 evals/skill_smoke.py --out .artifacts/claude-first-responses`. This sends only synthetic first-response cases with repository instructions, disables tools, and records the model receipt. To generate a synthetic blueprint and check it against the brief and a real Odoo 20 run, use `python3 -m evals.blueprint_smoke --out .artifacts/claude-blueprint` with the local v20 image installed. These may incur provider usage. They do not prove an owner's usability or live deployment readiness.
 
 ## Contributing and license
 

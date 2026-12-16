@@ -81,7 +81,7 @@ def main():
     for key, skill, prompt, disposition, expected in CASES:
         if (args.case and args.case != key) or (args.skill and args.skill != skill):
             continue
-        skill_text = (ROOT / '.claude' / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
+        skill_text = (ROOT / '.agents' / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
         sources = '\n\n'.join((ROOT / 'docs' / name).read_text(encoding='utf-8') for name in REFS[skill])
         system = (skill_text + '\n\nReference material:\n' + sources +
                   '\n\nFor this first-response check, record your next decision using the supplied schema. '

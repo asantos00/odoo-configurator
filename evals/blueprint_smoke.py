@@ -59,7 +59,7 @@ def main():
     args = cli.parse_args()
     root = args.out.resolve()
     root.mkdir(parents=True, mode=0o700, exist_ok=False)
-    transcript = (ROOT / '.claude/skills/odoo-design/SKILL.md').read_text(encoding='utf-8') + '\n' + (
+    transcript = (ROOT / '.agents/skills/odoo-design/SKILL.md').read_text(encoding='utf-8') + '\n' + (
         ROOT / 'docs/blueprint.md').read_text(encoding='utf-8')
     example = (ROOT / 'examples/factory.json').read_text(encoding='utf-8')
     system = transcript + '\n\nUse this for JSON shape only; the user brief controls all values:\n' + example
